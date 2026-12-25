@@ -77,9 +77,19 @@ beforeEach(() => {
 })
 
 describe('Fantrax refresh', () => {
+  it('uses the source league name when the local name is missing', async () => {
+    mocks.findLeague.mockResolvedValueOnce({
+      id: 'local-league', name: null, sport: 'NBA', season: 2026,
+      scoring: 'custom', isDynasty: true,
+    })
+    const result = await syncLeague('owner', 'fantrax', leagueId)
+    expect(result.leagueName).toBe(payload.league.name)
+  })
+
   it('updates roster data and standings while preserving claimed ownership and league rules', async () => {
     const result = await syncLeague('owner', 'fantrax', leagueId)
 
+    expect(result.leagueName).toBe('My NBA League')
     expect(result.leagueId).toBe('local-league')
     expect(result.rostersSync).toBe(1)
     expect(result.isDynasty).toBe(true)
