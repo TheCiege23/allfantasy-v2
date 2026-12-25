@@ -493,7 +493,7 @@ async function syncImportedFantraxLeague(userId: string, sourceInput: string): P
   return {
     success: true,
     leagueId: league.id,
-    leagueName: league.name,
+    leagueName: league.name || payload.league.name || 'Fantrax League',
     platform: 'fantrax',
     rostersSync: payload.teams.length,
     scoring: league.scoring ?? 'custom',
