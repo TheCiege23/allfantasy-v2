@@ -10,7 +10,7 @@ jobs:
   landing-performance-budget-strict:
     name: Landing Perf Budget (strict)
     if: github.event_name == 'push'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     services:
       postgres:
@@ -99,7 +99,7 @@ jobs:
   landing-performance-budget-warning:
     name: Landing Perf Budget (warning profile)
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     services:
       postgres:
