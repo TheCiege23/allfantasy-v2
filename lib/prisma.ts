@@ -220,6 +220,12 @@ function createPrismaClient() {
     return createBuildPhaseStubClient();
   }
 
+  return createRuntimePrismaClient();
+}
+
+// Infer the extended client from the real client alone. The build stub uses
+// that same type and cannot participate in its own return type inference.
+function createRuntimePrismaClient() {
   // Runtime URL: resolveDatabaseUrl() prefers DATABASE_URL / pooler keys before DIRECT_URL (see lib/env/database-url.ts).
   let databaseUrl: string;
   try {
@@ -288,7 +294,7 @@ function createPrismaClient() {
   });
 }
 
-type ExtendedPrismaClient = ReturnType<typeof createPrismaClient>;
+type ExtendedPrismaClient = ReturnType<typeof createRuntimePrismaClient>;
 
 const globalForPrisma = globalThis as typeof globalThis & {
   prisma?: ExtendedPrismaClient;
