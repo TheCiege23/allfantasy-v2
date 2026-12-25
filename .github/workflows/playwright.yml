@@ -10,7 +10,7 @@ jobs:
     # Core e2e exceeded GitHub's 6h single-job cap; shard into 3 parallel jobs (each << 6h).
     # Bracket key matches matrix include (required for this workflow file).
     timeout-minutes: ${{ matrix['job-timeout'] }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -140,7 +140,7 @@ jobs:
   draft-room-regression:
     name: Draft Room Regression
     timeout-minutes: 30
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:16
