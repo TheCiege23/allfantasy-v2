@@ -287,7 +287,7 @@ export async function fetchFantraxApiLeagueForImport(
     }).filter((item): item is { teamId1: string; teamId2: string } => item !== null)
     return { week, season: number(info.seasonYear) ?? new Date().getFullYear(), matchups }
   }).filter((item): item is NonNullable<typeof item> => item !== null)
-  const draftPicks: FantraxImportDraftPick[] = list(draft.draftPicks).map((pick) => {
+  const draftPicks: FantraxImportDraftPick[] = list(draft.draftPicks).map((pick): FantraxImportDraftPick | null => {
     const round = number(pick.round)
     const pickNumber = number(pick.pick ?? pick.pickNumber)
     const teamId = string(pick.teamId)
@@ -401,7 +401,7 @@ export async function fetchFantraxPlayerPoolPage(
   const limit = Math.max(1, Math.min(100, Math.floor(options.limit ?? 50)))
   const search = string(options.search).toLowerCase()
   const counts = { WW: 0, FA: 0 }
-  const available = Object.entries(playerInfo).flatMap(([id, raw]) => {
+  const available = Object.entries(playerInfo).flatMap(([id, raw]): FantraxPlayerPoolPage['players'] => {
     const pool = record(raw)
     const playerStatus = string(pool.status).toUpperCase()
     if (playerStatus !== 'WW' && playerStatus !== 'FA') return []
